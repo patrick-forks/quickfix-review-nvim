@@ -17,7 +17,7 @@ function M.to_markdown(qf_list, config)
   local lines = { header, type_legend }
 
   for i, item in ipairs(qf_list) do
-    local file = vim.fn.fnamemodify(item.filename or vim.fn.bufname(item.bufnr), ':.')
+    local file = vim.fn.fnamemodify(item.filename or vim.fn.bufname(item.bufnr), ':p')
     local comment_type = utils.parse_comment_type(item.text)
     local comment_text = item.text:gsub('^%[[^%]]*%]%s*', '')
 
